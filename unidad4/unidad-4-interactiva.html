@@ -1365,7 +1365,14 @@ function entrar(n, g) {
   S = LS.get('u:' + norm(n), null) || { n, g, t0: Date.now(), ta: 0, act: {} };
   LS.set('ultimo', { n: S.n, g: S.g });
   save(); gate(); renderAll();
+  const va = vuelveA && document.getElementById(vuelveA); vuelveA = '';
+  if (va) va.scrollIntoView({ block: 'start' });
 }
+let vuelveA = '';   // la última actividad que se tocó sin haber puesto el nombre
+['click', 'input', 'change', 'drop'].forEach(t => document.addEventListener(t, ev => {
+  const de = !S && ev.target.closest && ev.target.closest('[id^="act-"], #prediccion');
+  if (de) vuelveA = de.id;
+}, true));
 
 /* ---------- tiempo activo: solo cuenta si hay actividad en el último minuto ---------- */
 let lastInput = 0;
